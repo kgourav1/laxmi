@@ -1,0 +1,179 @@
+/* Dashboard Grid System */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.col-span-1 {
+  grid-column: span 1;
+}
+.col-span-2 {
+  grid-column: span 2;
+}
+.col-span-3 {
+  grid-column: span 3;
+}
+
+/* General Components */
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-white);
+}
+.view-link {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: opacity var(--transition-fast);
+}
+.view-link:hover {
+  opacity: 0.7;
+}
+.font-bold {
+  font-weight: 700;
+}
+
+/* Hero Card */
+.giant-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.hero-chart-container {
+  height: 100px;
+  width: 100%;
+  position: relative;
+}
+.badge-neutral {
+  background: var(--bg-surface-hover);
+  color: var(--text-muted);
+}
+.badge-up {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success-green);
+}
+.badge-down {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger-red);
+}
+
+/* Cash Flow */
+.cf-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 0.75rem 0;
+}
+.progress-bg {
+  background: var(--bg-surface-hover);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease-out;
+}
+.fill-cyan {
+  background: var(--accent-cyan);
+}
+.fill-gold {
+  background: var(--highlight-gold);
+}
+
+/* Charts */
+.donut-container {
+  height: 200px;
+  position: relative;
+}
+.bar-container {
+  height: 250px;
+  position: relative;
+}
+
+/* Custom Legend */
+.custom-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-muted);
+}
+.legend-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Goals Scroller */
+.goals-scroller {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+}
+.goal-mini-card {
+  min-width: 250px;
+  background: var(--bg-navy);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  scroll-snap-align: start;
+}
+
+/* Reminders List */
+.reminder-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--bg-navy);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--border-color);
+}
+.reminder-item.status-overdue {
+  border-left-color: var(--danger-red);
+}
+.reminder-item.status-today {
+  border-left-color: var(--highlight-gold);
+}
+.reminder-item.status-upcoming {
+  border-left-color: var(--accent-cyan);
+}
+.reminder-icon {
+  background: var(--bg-surface);
+  padding: 0.5rem;
+  border-radius: 8px;
+}
+
+/* Empty States */
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  background: var(--bg-navy);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-color);
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .col-span-2 {
+    grid-column: span 3;
+  }
+  .col-span-1 {
+    grid-column: span 3;
+  }
+}

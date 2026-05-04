@@ -1,0 +1,197 @@
+<div class="reminders-wrapper">
+  <!-- Header -->
+  <div class="flex-between mb-lg">
+    <div>
+      <h1 class="text-white">Reminders & Calendar</h1>
+      <p class="text-muted">Never miss a payment, EMI, or SIP.</p>
+    </div>
+    <button class="btn-primary" id="btn-add-reminder">
+      <i data-lucide="plus"></i> Add Reminder
+    </button>
+  </div>
+
+  <!-- Summary Row -->
+  <div class="grid-3 gap-md mb-lg">
+    <div class="wos-card summary-card flex-between">
+      <div>
+        <div class="text-muted text-sm text-uppercase mb-xs">
+          Committed Outflows
+        </div>
+        <div class="mono giant-number text-white" id="sum-outflows">₹0</div>
+        <div class="text-sm text-muted">Total monthly recurring</div>
+      </div>
+      <div class="icon-circle bg-surface">
+        <i data-lucide="repeat" class="text-cyan"></i>
+      </div>
+    </div>
+    <div class="wos-card summary-card flex-between">
+      <div>
+        <div class="text-muted text-sm text-uppercase mb-xs">Next 7 Days</div>
+        <div class="mono giant-number text-gold" id="sum-next7">0</div>
+        <div class="text-sm text-muted">Upcoming payments</div>
+      </div>
+      <div class="icon-circle bg-surface">
+        <i data-lucide="calendar-clock" class="text-gold"></i>
+      </div>
+    </div>
+    <div class="wos-card summary-card flex-between border-danger-left">
+      <div>
+        <div class="text-muted text-sm text-uppercase mb-xs">Overdue</div>
+        <div class="mono giant-number text-danger" id="sum-overdue">0</div>
+        <div class="text-sm text-danger">Requires attention</div>
+      </div>
+      <div class="icon-circle bg-danger-dim">
+        <i data-lucide="alert-circle" class="text-danger"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="reminders-layout grid-2 gap-lg">
+    <!-- Left: Calendar -->
+    <div class="calendar-section">
+      <div class="wos-card p-0">
+        <div class="calendar-header flex-between p-md border-bottom">
+          <h3 class="card-title" id="cal-month-title">Month Year</h3>
+          <div class="flex-between gap-sm">
+            <button class="btn-icon" id="cal-prev">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <button class="btn-icon" id="cal-today">Today</button>
+            <button class="btn-icon" id="cal-next">
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+        <div class="calendar-grid-header">
+          <div>Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div>Sat</div>
+        </div>
+        <div class="calendar-grid" id="calendar-grid">
+          <!-- Dates injected via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: List View -->
+    <div class="list-section wos-card">
+      <div class="list-tabs mb-md" id="reminder-tabs">
+        <button class="tab active" data-view="upcoming">Upcoming</button>
+        <button class="tab" data-view="overdue">
+          Overdue
+          <span class="badge badge-danger hidden" id="tab-badge-overdue"
+            >0</span
+          >
+        </button>
+        <button class="tab" data-view="thisMonth">This Month</button>
+        <button class="tab" data-view="all">All</button>
+      </div>
+
+      <div class="reminders-list-container" id="reminders-list">
+        <!-- List items injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer: Add/Edit Reminder -->
+  <div class="drawer-overlay" id="reminder-drawer-overlay"></div>
+  <div class="slide-drawer" id="reminder-drawer">
+    <div class="drawer-header flex-between">
+      <h3 class="card-title" id="reminder-drawer-title">New Reminder</h3>
+      <button class="btn-icon" id="btn-close-reminder-drawer">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <form id="reminder-form">
+        <input type="hidden" id="f_rId" />
+        <div class="form-group">
+          <label class="form-label">Title</label
+          ><input
+            type="text"
+            id="f_rTitle"
+            class="wos-input"
+            placeholder="e.g. Netflix Subscription"
+            required
+          />
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Category</label
+            ><select id="f_rCat" class="wos-select">
+              <option>EMI</option>
+              <option>SIP</option>
+              <option>Insurance</option>
+              <option>Recharge</option>
+              <option>Credit Card</option>
+              <option>Subscription</option>
+              <option>Utility Bill</option>
+              <option>Tax</option>
+              <option>Custom</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Amount (₹) [Optional]</label
+            ><input type="number" id="f_rAmount" class="wos-input mono" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Recurrence Type</label
+          ><select id="f_rType" class="wos-select">
+            <option value="once">One-time</option>
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" id="date-label"
+            >Due Date / Start Date</label
+          >
+          <input type="date" id="f_rDate" class="wos-input" required />
+          <small class="text-muted mt-xs block" id="date-helper"
+            >For recurring, this acts as the start date.</small
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Remind Me</label>
+          <select id="f_rAdvance" class="wos-select">
+            <option value="1">1 day before</option>
+            <option value="3" selected>3 days before</option>
+            <option value="7">7 days before</option>
+            <option value="0">On the day</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notes / Link</label
+          ><textarea id="f_rNotes" class="wos-input" rows="2"></textarea>
+        </div>
+
+        <div class="drawer-footer mt-lg flex-between">
+          <button
+            type="button"
+            class="btn-danger hidden"
+            id="btn-delete-reminder"
+          >
+            Delete
+          </button>
+          <button type="submit" class="btn-primary" style="margin-left: auto">
+            Save Reminder
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container" class="toast-container"></div>

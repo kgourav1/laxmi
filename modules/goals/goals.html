@@ -1,0 +1,277 @@
+<div class="goals-wrapper">
+  <!-- Header -->
+  <div class="flex-between mb-md">
+    <div>
+      <h1 class="text-white">Goals Tracker</h1>
+      <p class="text-muted">Set targets, track progress, achieve dreams.</p>
+    </div>
+    <button class="btn-primary" id="btn-add-goal">
+      <i data-lucide="plus"></i> Create Goal
+    </button>
+  </div>
+
+  <!-- Summary Bar -->
+  <div class="wos-card summary-bar mb-lg grid-4">
+    <div class="summary-item">
+      <div class="text-muted text-sm text-uppercase">Total Goals</div>
+      <div class="mono giant-number text-white" id="summary-total-count">0</div>
+    </div>
+    <div class="summary-item">
+      <div class="text-muted text-sm text-uppercase">Overall Progress</div>
+      <div class="mono giant-number text-cyan">
+        <span id="summary-overall-pct">0</span>%
+      </div>
+    </div>
+    <div class="summary-item">
+      <div class="text-muted text-sm text-uppercase">Total Saved</div>
+      <div class="mono giant-number text-gold" id="summary-total-saved">₹0</div>
+    </div>
+    <div class="summary-item">
+      <div class="text-muted text-sm text-uppercase">
+        Completed
+        <i
+          data-lucide="award"
+          class="text-gold"
+          style="width: 16px; vertical-align: middle"
+        ></i>
+      </div>
+      <div class="mono giant-number text-success" id="summary-completed">0</div>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar flex-between mb-md">
+    <div class="tabs" id="goal-filters">
+      <button class="tab active" data-filter="active">Active</button>
+      <button class="tab" data-filter="completed">Completed</button>
+      <button class="tab" data-filter="all">All</button>
+    </div>
+  </div>
+
+  <!-- Goals Grid -->
+  <div class="goals-grid" id="goals-container">
+    <!-- Cards injected via JS -->
+  </div>
+
+  <!-- Add/Edit Goal Drawer -->
+  <div class="drawer-overlay" id="goal-drawer-overlay"></div>
+  <div class="slide-drawer" id="goal-drawer">
+    <div class="drawer-header flex-between">
+      <h3 class="card-title" id="goal-drawer-title">New Goal</h3>
+      <button class="btn-icon" id="btn-close-goal-drawer">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <form id="goal-form">
+        <input type="hidden" id="f_goalId" />
+        <div class="form-group flex-between gap-md">
+          <div style="flex: 1">
+            <label class="form-label">Goal Name</label
+            ><input
+              type="text"
+              id="f_gName"
+              class="wos-input"
+              placeholder="e.g. Europe Trip"
+              required
+            />
+          </div>
+          <div style="width: 70px">
+            <label class="form-label">Icon</label
+            ><input
+              type="text"
+              id="f_gEmoji"
+              class="wos-input text-center"
+              maxlength="2"
+              placeholder="✈️"
+              required
+            />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Target Amount (₹)</label
+            ><input
+              type="number"
+              id="f_gTarget"
+              class="wos-input mono"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Initial Saved (₹)</label
+            ><input
+              type="number"
+              id="f_gSaved"
+              class="wos-input mono"
+              value="0"
+            />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Category</label
+            ><select id="f_gCategory" class="wos-select">
+              <option>Emergency</option>
+              <option>Vehicle</option>
+              <option>Travel</option>
+              <option>Property</option>
+              <option>Education</option>
+              <option>Retirement</option>
+              <option>Gadget</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Priority</label
+            ><select id="f_gPriority" class="wos-select">
+              <option value="1">High</option>
+              <option value="2">Medium</option>
+              <option value="3">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target Date (Optional)</label
+          ><input type="date" id="f_gDate" class="wos-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label
+          ><textarea id="f_gNotes" class="wos-input" rows="2"></textarea>
+        </div>
+
+        <div class="drawer-footer mt-lg flex-between">
+          <button type="button" class="btn-danger hidden" id="btn-delete-goal">
+            Delete
+          </button>
+          <button type="submit" class="btn-primary" style="margin-left: auto">
+            Save Goal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Goal Detail Modal -->
+  <div class="drawer-overlay" id="detail-modal-overlay"></div>
+  <div class="detail-modal wos-card" id="detail-modal">
+    <button class="btn-icon detail-close" id="btn-close-detail">
+      <i data-lucide="x"></i>
+    </button>
+    <div class="detail-layout">
+      <!-- Left: Chart & Stats -->
+      <div class="detail-visuals">
+        <div class="detail-header text-center mb-md">
+          <div class="goal-emoji-large" id="det-emoji">🎯</div>
+          <h2 class="text-white mt-sm" id="det-title">Goal Name</h2>
+          <p class="text-muted text-sm">
+            <span id="det-category">Category</span> •
+            <span id="det-date">Date</span>
+          </p>
+        </div>
+
+        <div class="progress-ring-container">
+          <svg viewBox="0 0 36 36" class="circular-chart cyan">
+            <path
+              class="circle-bg"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+            <path
+              class="circle"
+              id="det-ring"
+              stroke-dasharray="0, 100"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+            <text x="18" y="20.35" class="percentage" id="det-pct">0%</text>
+          </svg>
+        </div>
+
+        <div class="detail-amounts flex-between mt-md mb-md">
+          <div class="text-center">
+            <div class="text-muted text-sm">Saved</div>
+            <div class="mono text-cyan font-bold" id="det-saved">₹0</div>
+          </div>
+          <div class="text-center">
+            <div class="text-muted text-sm">Target</div>
+            <div class="mono text-white font-bold" id="det-target">₹0</div>
+          </div>
+        </div>
+
+        <div
+          class="insight-box p-md bg-navy rounded border-dashed text-center mb-md"
+        >
+          <div id="det-insight-msg" class="text-sm font-bold mb-sm text-gold">
+            Analyzing pace...
+          </div>
+          <div class="text-xs text-muted" id="det-projection">
+            Projected completion: N/A
+          </div>
+        </div>
+
+        <div class="flex-center gap-md">
+          <button class="btn-primary w-full" id="btn-add-contrib">
+            <i data-lucide="plus"></i> Add Funds
+          </button>
+          <button class="btn-success w-full hidden" id="btn-mark-complete">
+            <i data-lucide="check-circle"></i> Complete!
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: History & Add Form -->
+      <div class="detail-history border-left pl-lg">
+        <h3 class="card-title mb-md">Contribution History</h3>
+
+        <!-- Hidden Add Form -->
+        <div
+          id="contrib-form-container"
+          class="bg-navy p-md rounded border-dashed mb-md"
+          style="display: none"
+        >
+          <h4 class="text-sm text-cyan mb-sm">Add Contribution</h4>
+          <form id="contrib-form">
+            <div class="form-group">
+              <label class="form-label">Amount (₹)</label
+              ><input
+                type="number"
+                id="c_amount"
+                class="wos-input mono"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date</label
+              ><input type="date" id="c_date" class="wos-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Note</label
+              ><input
+                type="text"
+                id="c_note"
+                class="wos-input"
+                placeholder="e.g. Bonus saved"
+              />
+            </div>
+            <div class="flex-between mt-md">
+              <button
+                type="button"
+                class="btn-ghost btn-sm"
+                id="btn-cancel-contrib"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn-primary btn-sm">Save</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="history-list" id="det-history-list">
+          <!-- History injected via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confetti Canvas container -->
+<div id="confetti-container"></div>

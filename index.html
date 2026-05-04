@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ghar ki Laxmi | Personal Wealth Management</title>
+
+    <!-- Google Fonts: Outfit & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="app-core.css" />
+    <link rel="stylesheet" href="modules/dashboard/dashboard.css" />
+    <link rel="stylesheet" href="modules/assets/assets.css" />
+    <link rel="stylesheet" href="modules/monthly-ledger/ledger.css" />
+    <link rel="stylesheet" href="modules/goals/goals.css" />
+    <link rel="stylesheet" href="modules/target-calculator/calculator.css" />
+    <link rel="stylesheet" href="modules/reminders/reminders.css" />
+    <link rel="stylesheet" href="modules/reports/reports.css" />
+    <link rel="stylesheet" href="modules/settings/settings.css" />
+
+    <!-- CDNs: Chart.js & Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <i data-lucide="layers"></i>
+            <span class="logo-text">Ghar ki Laxmi</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#dashboard" class="nav-link" data-module="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#assets" class="nav-link" data-module="assets">
+            <i data-lucide="pie-chart"></i>
+            <span>Assets</span>
+          </a>
+          <a
+            href="#monthly-ledger"
+            class="nav-link"
+            data-module="monthly-ledger"
+          >
+            <i data-lucide="book-open"></i>
+            <span>Monthly Ledger</span>
+          </a>
+          <a href="#goals" class="nav-link" data-module="goals">
+            <i data-lucide="target"></i>
+            <span>Goals</span>
+          </a>
+          <a
+            href="#target-calculator"
+            class="nav-link"
+            data-module="target-calculator"
+          >
+            <i data-lucide="calculator"></i>
+            <span>Target Calc</span>
+          </a>
+          <a href="#reminders" class="nav-link" data-module="reminders">
+            <i data-lucide="bell"></i>
+            <span>Reminders</span>
+          </a>
+          <a href="#reports" class="nav-link" data-module="reports">
+            <i data-lucide="bar-chart-2"></i>
+            <span>Reports</span>
+          </a>
+          <a href="#settings" class="nav-link" data-module="settings">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="net-worth-summary">
+            <span class="label text-muted"
+              >Net Worth (<span id="sidebar-month">Now</span>)</span
+            >
+            <div class="value mono text-gold" id="sidebar-net-worth">₹0</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-wrapper">
+        <header class="topbar">
+          <div class="topbar-left">
+            <h2 id="current-date-display" class="text-muted">Loading...</h2>
+          </div>
+          <div class="topbar-right flex-between gap-md">
+            <div class="month-picker-wrapper">
+              <i data-lucide="calendar" class="text-cyan"></i>
+              <input
+                type="month"
+                id="global-month-picker"
+                class="wos-input mono"
+              />
+            </div>
+            <button class="btn-primary" id="quick-add-btn">
+              <i data-lucide="plus"></i>
+              <span>Add</span>
+            </button>
+          </div>
+        </header>
+
+        <div id="app-content" class="content-area">
+          <!-- Modules load here dynamically -->
+        </div>
+      </main>
+    </div>
+
+    <!-- Core JS -->
+    <script src="app-core.js"></script>
+
+    <!-- Module JS -->
+    <script src="modules/dashboard/dashboard.js"></script>
+    <script src="modules/assets/assets.js"></script>
+    <script src="modules/monthly-ledger/ledger.js"></script>
+    <script src="modules/goals/goals.js"></script>
+    <script src="modules/target-calculator/calculator.js"></script>
+    <script src="modules/reminders/reminders.js"></script>
+    <script src="modules/reports/reports.js"></script>
+    <script src="modules/settings/settings.js"></script>
+  </body>
+</html>

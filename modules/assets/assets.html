@@ -1,0 +1,184 @@
+<div class="assets-wrapper">
+  <!-- Header & Actions -->
+  <div class="assets-header flex-between mb-md">
+    <div>
+      <h1 class="text-white">Assets Vault</h1>
+      <p class="text-muted">Track your monthly net worth snapshots</p>
+    </div>
+    <button class="btn-ghost" id="btn-copy-prev">
+      <i data-lucide="copy"></i> Copy Last Month
+    </button>
+  </div>
+
+  <!-- Month Tabs -->
+  <div class="month-tabs mb-lg" id="assets-month-tabs">
+    <!-- Tabs injected via JS -->
+  </div>
+
+  <!-- Asset Categories (Accordions) -->
+  <div class="categories-container mb-lg" id="assets-categories">
+    <!-- Bank Accounts -->
+    <div class="wos-card asset-category mb-md" data-category="bank">
+      <div class="category-header flex-between">
+        <div class="cat-title-group">
+          <i data-lucide="landmark" class="text-cyan"></i>
+          <h3 class="card-title">Bank Accounts</h3>
+          <span class="badge badge-cyan" id="bank-count">0</span>
+        </div>
+        <div class="cat-actions flex-between gap-md">
+          <span class="cat-total mono text-white" id="bank-total">₹0</span>
+          <button class="btn-primary btn-sm btn-add-entry" data-cat="bank">
+            <i data-lucide="plus"></i> Add
+          </button>
+          <i data-lucide="chevron-down" class="toggle-icon"></i>
+        </div>
+      </div>
+      <div class="category-body" id="bank-list"></div>
+    </div>
+
+    <!-- Fixed Deposits -->
+    <div class="wos-card asset-category mb-md" data-category="fd">
+      <div class="category-header flex-between">
+        <div class="cat-title-group">
+          <i data-lucide="lock" class="text-purple"></i>
+          <h3 class="card-title">Fixed Deposits</h3>
+          <span class="badge badge-cyan" id="fd-count">0</span>
+        </div>
+        <div class="cat-actions flex-between gap-md">
+          <span class="cat-total mono text-white" id="fd-total">₹0</span>
+          <button class="btn-primary btn-sm btn-add-entry" data-cat="fd">
+            <i data-lucide="plus"></i> Add
+          </button>
+          <i data-lucide="chevron-down" class="toggle-icon"></i>
+        </div>
+      </div>
+      <div class="category-body" id="fd-list"></div>
+    </div>
+
+    <!-- Mutual Funds -->
+    <div class="wos-card asset-category mb-md" data-category="mf">
+      <div class="category-header flex-between">
+        <div class="cat-title-group">
+          <i data-lucide="pie-chart" class="text-green"></i>
+          <h3 class="card-title">Mutual Funds</h3>
+          <span class="badge badge-cyan" id="mf-count">0</span>
+        </div>
+        <div class="cat-actions flex-between gap-md">
+          <span class="cat-total mono text-white" id="mf-total">₹0</span>
+          <button class="btn-primary btn-sm btn-add-entry" data-cat="mf">
+            <i data-lucide="plus"></i> Add
+          </button>
+          <i data-lucide="chevron-down" class="toggle-icon"></i>
+        </div>
+      </div>
+      <div class="category-body" id="mf-list"></div>
+    </div>
+
+    <!-- Stocks / Shares -->
+    <div class="wos-card asset-category mb-md" data-category="stocks">
+      <div class="category-header flex-between">
+        <div class="cat-title-group">
+          <i data-lucide="trending-up" class="text-gold"></i>
+          <h3 class="card-title">Stocks & Shares</h3>
+          <span class="badge badge-cyan" id="stocks-count">0</span>
+        </div>
+        <div class="cat-actions flex-between gap-md">
+          <span class="cat-total mono text-white" id="stocks-total">₹0</span>
+          <button class="btn-primary btn-sm btn-add-entry" data-cat="stocks">
+            <i data-lucide="plus"></i> Add
+          </button>
+          <i data-lucide="chevron-down" class="toggle-icon"></i>
+        </div>
+      </div>
+      <div class="category-body" id="stocks-list"></div>
+    </div>
+
+    <!-- Other Assets -->
+    <div class="wos-card asset-category mb-md" data-category="other">
+      <div class="category-header flex-between">
+        <div class="cat-title-group">
+          <i data-lucide="box" class="text-muted"></i>
+          <h3 class="card-title">Other Assets</h3>
+          <span class="badge badge-cyan" id="other-count">0</span>
+        </div>
+        <div class="cat-actions flex-between gap-md">
+          <span class="cat-total mono text-white" id="other-total">₹0</span>
+          <button class="btn-primary btn-sm btn-add-entry" data-cat="other">
+            <i data-lucide="plus"></i> Add
+          </button>
+          <i data-lucide="chevron-down" class="toggle-icon"></i>
+        </div>
+      </div>
+      <div class="category-body" id="other-list"></div>
+    </div>
+  </div>
+
+  <!-- Charts Section (Collapsible) -->
+  <div class="wos-card mb-lg" style="margin-bottom: 100px">
+    <div class="flex-between cursor-pointer" id="toggle-charts">
+      <h3 class="card-title">
+        <i
+          data-lucide="bar-chart-2"
+          style="vertical-align: middle"
+          class="mr-sm text-cyan"
+        ></i>
+        Growth Analytics
+      </h3>
+      <i data-lucide="chevron-down" id="charts-chevron"></i>
+    </div>
+    <div
+      class="charts-body mt-md"
+      id="assets-charts-container"
+      style="display: none"
+    >
+      <div class="grid-2 gap-lg">
+        <div class="chart-box">
+          <h4 class="text-muted mb-sm text-center">Net Worth Trend</h4>
+          <canvas id="asset-line-chart" height="250"></canvas>
+        </div>
+        <div class="chart-box">
+          <h4 class="text-muted mb-sm text-center">
+            Asset Distribution Over Time
+          </h4>
+          <canvas id="asset-stacked-chart" height="250"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="assets-sticky-bar flex-between">
+    <div
+      class="text-muted text-uppercase tracking-wide"
+      style="font-size: 0.85rem"
+    >
+      Grand Total (<span id="sticky-month-label"></span>)
+    </div>
+    <div class="giant-amount mono text-gold" id="grand-total-net-worth">₹0</div>
+  </div>
+
+  <!-- Slide-in Drawer -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <div class="slide-drawer" id="asset-drawer">
+    <div class="drawer-header flex-between">
+      <h3 class="card-title" id="drawer-title">Add Asset</h3>
+      <button class="btn-icon" id="btn-close-drawer">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <form id="asset-form">
+        <!-- Dynamically injected fields -->
+        <div id="drawer-fields" class="mt-md grid-1 gap-md"></div>
+        <div class="drawer-footer mt-lg flex-between">
+          <button type="button" class="btn-danger hidden" id="btn-delete-entry">
+            Delete
+          </button>
+          <button type="submit" class="btn-primary" style="margin-left: auto">
+            Save Entry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

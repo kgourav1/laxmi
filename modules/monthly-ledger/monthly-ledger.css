@@ -1,0 +1,310 @@
+/* Layout */
+.ledger-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Sidebar & Sticky */
+.sticky-panel {
+  position: sticky;
+  top: calc(var(--topbar-height) + 2rem);
+}
+.giant-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.border-bottom {
+  border-bottom: 1px solid var(--border-color);
+}
+.pb-sm {
+  padding-bottom: 0.5rem;
+}
+.text-sm {
+  font-size: 0.85rem;
+}
+.bg-navy {
+  background-color: var(--bg-navy);
+}
+.rounded {
+  border-radius: var(--radius-md);
+}
+.border-dashed {
+  border: 1px dashed var(--border-color);
+}
+.p-md {
+  padding: 1rem;
+}
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.flex-column {
+  flex-direction: column;
+}
+
+/* Controls */
+.controls-bar {
+  padding: 1rem;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--bg-navy);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0 0.75rem;
+  flex: 1;
+  min-width: 200px;
+}
+.search-box input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  box-shadow: none;
+  outline: none;
+}
+.search-box input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+/* Transaction Rows */
+.tx-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  background: var(--bg-surface);
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-md);
+  border-left: 4px solid transparent;
+  transition:
+    transform var(--transition-fast),
+    border-color 0.2s;
+  cursor: pointer;
+}
+.tx-row:hover {
+  transform: translateX(4px);
+  background: var(--bg-surface-hover);
+}
+
+/* Color Coding Borders */
+.tx-income {
+  border-left-color: var(--success-green);
+}
+.tx-expense {
+  border-left-color: var(--danger-red);
+}
+.tx-investment {
+  border-left-color: var(--accent-cyan);
+}
+
+.tx-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-navy);
+}
+.tx-income .tx-icon {
+  color: var(--success-green);
+  background: rgba(16, 185, 129, 0.1);
+}
+.tx-expense .tx-icon {
+  color: var(--danger-red);
+  background: rgba(239, 68, 68, 0.1);
+}
+.tx-investment .tx-icon {
+  color: var(--accent-cyan);
+  background: rgba(0, 212, 255, 0.1);
+}
+
+.tx-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.tx-title {
+  font-weight: 600;
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tx-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.tx-amount {
+  text-align: right;
+}
+.tx-amount .amount-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.tx-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: 0.25rem;
+}
+
+/* Grouped View */
+.tx-group {
+  margin-bottom: 1.5rem;
+}
+.tx-group-header {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.25rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Compare Badges */
+.compare-badge {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  margin-left: 0.5rem;
+}
+.compare-up {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--danger-red);
+} /* More expense is bad (red) */
+.compare-down {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--success-green);
+} /* Less expense is good (green) */
+.tx-income .compare-up {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--success-green);
+} /* More income is good */
+.tx-income .compare-down {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--danger-red);
+}
+
+/* Floating Action Button */
+.fab {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  color: var(--bg-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px var(--accent-cyan-glow);
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s;
+  z-index: 100;
+}
+.fab:hover {
+  transform: scale(1.1);
+  background: #00b3d6;
+}
+.fab i {
+  width: 28px;
+  height: 28px;
+}
+
+/* Drawer Tabs */
+.drawer-tabs {
+  display: flex;
+  width: 100%;
+}
+.drawer-tab {
+  flex: 1;
+  padding: 1rem;
+  text-align: center;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-weight: 600;
+  font-family: "Outfit";
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.drawer-tab.active {
+  color: var(--accent-cyan);
+  border-bottom-color: var(--accent-cyan);
+  background: var(--bg-navy);
+}
+
+/* Toggle Switch */
+.toggle-switch input {
+  display: none;
+}
+.slider {
+  position: relative;
+  width: 40px;
+  height: 20px;
+  background: var(--bg-navy);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  transition: 0.3s;
+  cursor: pointer;
+}
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  background: var(--text-muted);
+  transition: 0.3s;
+}
+.toggle-switch input:checked + .slider {
+  background: var(--accent-cyan-glow);
+  border-color: var(--accent-cyan);
+}
+.toggle-switch input:checked + .slider::before {
+  transform: translateX(20px);
+  background: var(--accent-cyan);
+}
+
+@media (max-width: 1024px) {
+  .ledger-layout {
+    grid-template-columns: 1fr;
+  }
+  .ledger-sidebar {
+    order: -1;
+  } /* Summary on top for mobile */
+  .sticky-panel {
+    position: relative;
+    top: 0;
+  }
+  .fab {
+    bottom: 80px;
+    right: 1rem;
+  } /* Above mobile nav */
+  .tx-row {
+    grid-template-columns: auto 1fr auto;
+  }
+  .tx-date {
+    display: none;
+  } /* Hide date col on mobile, show in meta */
+}

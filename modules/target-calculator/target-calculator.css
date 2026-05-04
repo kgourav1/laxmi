@@ -1,0 +1,168 @@
+/* Layout */
+.calc-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* Tabs */
+.calc-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  scrollbar-width: none;
+}
+.calc-tabs::-webkit-scrollbar {
+  display: none;
+}
+.calc-tab {
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.calc-tab:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-white);
+}
+.calc-tab.active {
+  background: var(--accent-cyan-glow);
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+}
+
+/* Sections */
+.calc-section {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+.calc-section.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Results Styling */
+.res-box {
+  background: var(--bg-navy);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.res-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+.res-val {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.giant-val {
+  font-size: 1.8rem;
+}
+.border-dashed {
+  border: 1px dashed var(--border-color);
+}
+.bg-surface-hover {
+  background-color: var(--bg-surface-hover);
+}
+.opacity-75 {
+  opacity: 0.75;
+}
+
+/* Charts Container */
+.chart-container {
+  position: relative;
+  height: 250px;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* Tables (Amortization) */
+.table-container {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-navy);
+}
+.wos-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+}
+.wos-table th {
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: right;
+}
+.wos-table th:first-child,
+.wos-table td:first-child {
+  text-align: left;
+}
+.wos-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-white);
+}
+.wos-table tbody tr:hover {
+  background: var(--bg-surface-hover);
+}
+.wos-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Savings Progress */
+.mb-xs {
+  margin-bottom: 0.25rem;
+}
+.benchmark-bars .progress-fill {
+  transition: width 0.5s ease-out;
+  background: var(--accent-cyan);
+}
+#v_bar_n.over {
+  background: var(--danger-red);
+}
+#v_bar_w.over {
+  background: var(--highlight-gold);
+}
+#v_bar_s.under {
+  background: var(--danger-red);
+}
+#v_bar_s.good {
+  background: var(--success-green);
+}
+
+@media (max-width: 1024px) {
+  .calc-grid {
+    grid-template-columns: 1fr;
+  }
+  .table-container {
+    max-height: 300px;
+  }
+}

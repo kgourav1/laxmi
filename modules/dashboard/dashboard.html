@@ -1,0 +1,109 @@
+<div class="dashboard-wrapper">
+  <div class="dashboard-header flex-between mb-lg">
+    <div>
+      <h1 class="text-white">Overview</h1>
+      <p class="text-muted">Your wealth at a glance</p>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- 1. Net Worth Hero Card -->
+    <div class="wos-card hero-card col-span-2">
+      <div class="flex-between mb-md">
+        <h3 class="card-title">Total Net Worth</h3>
+        <a href="#assets" class="view-link">View Assets &rarr;</a>
+      </div>
+      <div class="hero-content grid-2">
+        <div class="hero-stats">
+          <div class="giant-amount mono text-gold" id="dash-net-worth">₹0</div>
+          <div class="change-indicator mt-sm" id="dash-nw-change">
+            <span class="badge badge-neutral">0% vs last month</span>
+          </div>
+        </div>
+        <div class="hero-chart-container">
+          <canvas id="nw-sparkline"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Monthly Cash Flow -->
+    <div class="wos-card cashflow-card col-span-1">
+      <div class="flex-between mb-md">
+        <h3 class="card-title">
+          Cash Flow (<span id="dash-cf-month">Current</span>)
+        </h3>
+        <a href="#monthly-ledger" class="view-link">Ledger &rarr;</a>
+      </div>
+      <div class="cf-stats mb-md">
+        <div class="cf-row flex-between">
+          <span class="text-muted">Income</span>
+          <span class="mono text-success" id="dash-cf-income">₹0</span>
+        </div>
+        <div class="cf-row flex-between mt-sm">
+          <span class="text-muted">Expenses</span>
+          <span class="mono text-danger" id="dash-cf-expenses">₹0</span>
+        </div>
+        <div class="cf-divider"></div>
+        <div class="cf-row flex-between mt-sm">
+          <span class="text-white font-bold">Net Savings</span>
+          <span class="mono text-cyan font-bold" id="dash-cf-savings">₹0</span>
+        </div>
+      </div>
+      <div class="progress-bg mt-md">
+        <div
+          class="progress-fill fill-cyan"
+          id="dash-cf-rate"
+          style="width: 0%"
+        ></div>
+      </div>
+      <p class="text-right text-muted mt-sm" style="font-size: 0.8rem">
+        <span id="dash-cf-rate-text">0%</span> Savings Rate
+      </p>
+    </div>
+
+    <!-- 2. Asset Breakdown -->
+    <div class="wos-card donut-card col-span-1">
+      <div class="flex-between mb-md">
+        <h3 class="card-title">Asset Allocation</h3>
+        <a href="#assets" class="view-link">Details &rarr;</a>
+      </div>
+      <div class="donut-container">
+        <canvas id="assets-donut"></canvas>
+      </div>
+      <div id="assets-legend" class="custom-legend mt-md"></div>
+    </div>
+
+    <!-- 6. Month Comparison Bar Chart -->
+    <div class="wos-card bar-card col-span-2">
+      <div class="flex-between mb-md">
+        <h3 class="card-title">6-Month Trend</h3>
+        <a href="#reports" class="view-link">Reports &rarr;</a>
+      </div>
+      <div class="bar-container">
+        <canvas id="comparison-bar"></canvas>
+      </div>
+    </div>
+
+    <!-- 4. Goals Progress Row -->
+    <div class="wos-card goals-card col-span-3">
+      <div class="flex-between mb-md">
+        <h3 class="card-title">Active Goals</h3>
+        <a href="#goals" class="view-link">All Goals &rarr;</a>
+      </div>
+      <div class="goals-scroller" id="dash-goals-container">
+        <!-- Goals injected via JS -->
+      </div>
+    </div>
+
+    <!-- 5. Upcoming Reminders -->
+    <div class="wos-card reminders-card col-span-3">
+      <div class="flex-between mb-md">
+        <h3 class="card-title">Upcoming Reminders</h3>
+        <a href="#reminders" class="view-link">Manage &rarr;</a>
+      </div>
+      <div class="reminders-list grid-3" id="dash-reminders-container">
+        <!-- Reminders injected via JS -->
+      </div>
+    </div>
+  </div>
+</div>

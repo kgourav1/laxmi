@@ -1,0 +1,272 @@
+<div class="reports-wrapper" id="reports-print-area">
+  <!-- Header -->
+  <div class="flex-between mb-lg print-hide">
+    <div>
+      <h1 class="text-white">Reports & Analytics</h1>
+      <p class="text-muted">Deep dive into your financial journey</p>
+    </div>
+    <button class="btn-ghost" onclick="window.print()">
+      <i data-lucide="printer"></i> Print Report
+    </button>
+  </div>
+
+  <!-- Section Navigation (Hidden in Print) -->
+  <div class="reports-nav mb-lg print-hide">
+    <a href="#rep-networth" class="rep-nav-link active">Net Worth</a>
+    <a href="#rep-cashflow" class="rep-nav-link">Income/Expense</a>
+    <a href="#rep-expenses" class="rep-nav-link">Expense Deep Dive</a>
+    <a href="#rep-portfolio" class="rep-nav-link">Portfolio</a>
+    <a href="#rep-savings" class="rep-nav-link">Savings Rate</a>
+    <a href="#rep-goals" class="rep-nav-link">Goals</a>
+    <a href="#rep-annual" class="rep-nav-link">Annual Summary</a>
+  </div>
+
+  <!-- S1: Net Worth Journey -->
+  <div id="rep-networth" class="report-section mb-xl">
+    <h2 class="section-title text-cyan mb-md">Net Worth Journey</h2>
+    <div class="wos-card mb-md">
+      <div class="grid-3 gap-md mb-md">
+        <div class="res-box">
+          <div class="res-label">Highest Month</div>
+          <div class="res-val text-gold mono" id="rep-nw-high">₹0</div>
+          <div class="text-xs text-muted" id="rep-nw-high-date">-</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">Lowest Month</div>
+          <div class="res-val text-danger mono" id="rep-nw-low">₹0</div>
+          <div class="text-xs text-muted" id="rep-nw-low-date">-</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">Best MoM Growth</div>
+          <div class="res-val text-success mono" id="rep-nw-best">₹0</div>
+          <div class="text-xs text-muted" id="rep-nw-best-date">-</div>
+        </div>
+      </div>
+      <div class="chart-container" style="height: 300px">
+        <canvas id="chart-rep-nw"></canvas>
+      </div>
+    </div>
+    <div class="table-container">
+      <table class="wos-table" id="table-rep-nw">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Net Worth</th>
+            <th>MoM Change (₹)</th>
+            <th>MoM Change (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Injected -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- S2: Income vs Expense Trends -->
+  <div id="rep-cashflow" class="report-section mb-xl">
+    <h2 class="section-title text-success mb-md">
+      Income vs Expense Trends (Last 12 Months)
+    </h2>
+    <div class="wos-card mb-md">
+      <div class="grid-3 gap-md mb-md">
+        <div class="res-box">
+          <div class="res-label">Avg Monthly Income</div>
+          <div class="res-val text-success mono" id="rep-cf-avg-inc">₹0</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">Avg Monthly Expense</div>
+          <div class="res-val text-danger mono" id="rep-cf-avg-exp">₹0</div>
+        </div>
+        <div class="res-box">
+          <div class="res-label">Avg Monthly Savings</div>
+          <div class="res-val text-cyan mono" id="rep-cf-avg-sav">₹0</div>
+        </div>
+      </div>
+      <div class="chart-container" style="height: 300px">
+        <canvas id="chart-rep-cf"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3: Expense Breakdown Deep Dive -->
+  <div id="rep-expenses" class="report-section mb-xl">
+    <div class="flex-between mb-md">
+      <h2 class="section-title text-danger">Expense Breakdown</h2>
+      <select id="rep-exp-period" class="wos-select print-hide">
+        <option value="3">Last 3 Months</option>
+        <option value="6" selected>Last 6 Months</option>
+        <option value="12">Last 12 Months</option>
+        <option value="all">All Time</option>
+      </select>
+    </div>
+    <div class="grid-2 gap-lg mb-md">
+      <div class="wos-card">
+        <div class="chart-container" style="height: 300px">
+          <canvas id="chart-rep-exp-donut"></canvas>
+        </div>
+      </div>
+      <div class="wos-card" style="display: flex; flex-direction: column">
+        <h3 class="card-title mb-sm">Category Summary</h3>
+        <div
+          class="table-container"
+          style="flex: 1; overflow-y: auto; max-height: 250px"
+        >
+          <table class="wos-table" id="table-rep-exp">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Total Spent</th>
+                <th>Avg/Mo</th>
+                <th>% of Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Injected -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4: Investment Portfolio Analysis -->
+  <div id="rep-portfolio" class="report-section mb-xl">
+    <h2 class="section-title text-purple mb-md">
+      Investment Portfolio (Latest Snapshot)
+    </h2>
+    <div class="grid-2 gap-lg mb-md">
+      <div class="wos-card">
+        <div class="grid-2 gap-sm mb-md">
+          <div class="res-box">
+            <div class="res-label">Total Invested</div>
+            <div class="res-val text-white mono" id="rep-pf-inv">₹0</div>
+          </div>
+          <div class="res-box">
+            <div class="res-label">Current Value</div>
+            <div class="res-val text-gold mono" id="rep-pf-cur">₹0</div>
+          </div>
+          <div class="res-box col-span-2 border-dashed">
+            <div class="res-label text-center">Unrealized Gain/Loss</div>
+            <div class="res-val text-center mono giant-val" id="rep-pf-gain">
+              ₹0
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wos-card">
+        <div class="chart-container" style="height: 200px">
+          <canvas id="chart-rep-pf-pie"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="table-container">
+      <table class="wos-table" id="table-rep-pf">
+        <thead>
+          <tr>
+            <th>Asset</th>
+            <th>Type</th>
+            <th>Invested</th>
+            <th>Current</th>
+            <th>Gain (₹)</th>
+            <th>Absolute %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Injected -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- S5: Savings Rate Tracker -->
+  <div id="rep-savings" class="report-section mb-xl">
+    <h2 class="section-title text-cyan mb-md">Savings Rate & 50/30/20 Rule</h2>
+    <div class="wos-card mb-md">
+      <h3 class="card-title mb-sm">Historical Savings Rate (%)</h3>
+      <div class="chart-container" style="height: 200px">
+        <canvas id="chart-rep-sr-line"></canvas>
+      </div>
+    </div>
+    <div class="wos-card">
+      <h3 class="card-title mb-sm">Needs vs Wants vs Savings (Estimated)</h3>
+      <div class="chart-container" style="height: 250px">
+        <canvas id="chart-rep-sr-bar"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- S6: Goal Achievement Report -->
+  <div id="rep-goals" class="report-section mb-xl">
+    <h2 class="section-title text-gold mb-md">Goal Achievement Report</h2>
+    <div class="table-container">
+      <table class="wos-table" id="table-rep-goals">
+        <thead>
+          <tr>
+            <th>Goal</th>
+            <th>Target</th>
+            <th>Saved</th>
+            <th>Progress</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Injected -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- S7: Annual Summary -->
+  <div id="rep-annual" class="report-section mb-xl">
+    <div class="flex-between mb-md">
+      <h2 class="section-title text-white">Annual Summary</h2>
+      <select id="rep-annual-year" class="wos-select print-hide"></select>
+    </div>
+    <div class="wos-card annual-card bg-surface-hover">
+      <div class="grid-3 gap-lg mb-lg">
+        <div class="text-center">
+          <div class="text-muted text-sm text-uppercase">Total Income</div>
+          <div class="mono text-success giant-val" id="rep-yr-inc">₹0</div>
+        </div>
+        <div class="text-center border-left">
+          <div class="text-muted text-sm text-uppercase">Total Expenses</div>
+          <div class="mono text-danger giant-val" id="rep-yr-exp">₹0</div>
+        </div>
+        <div class="text-center border-left">
+          <div class="text-muted text-sm text-uppercase">Net Savings</div>
+          <div class="mono text-cyan giant-val" id="rep-yr-sav">₹0</div>
+        </div>
+      </div>
+      <div class="cf-divider"></div>
+      <div class="grid-2 gap-lg mt-md">
+        <div>
+          <h3 class="card-title text-gold mb-md">Highlights</h3>
+          <ul class="rep-list">
+            <li>
+              Highest Expense Month:
+              <span class="font-bold text-white" id="rep-yr-high-exp">-</span>
+            </li>
+            <li>
+              Best Savings Month:
+              <span class="font-bold text-white" id="rep-yr-best-sav">-</span>
+            </li>
+            <li>
+              Average Savings Rate:
+              <span class="font-bold text-cyan" id="rep-yr-avg-sr">-</span>
+            </li>
+          </ul>
+        </div>
+        <div class="report-card-box text-center">
+          <div class="text-muted text-sm text-uppercase mb-sm">
+            Financial Year Grade
+          </div>
+          <div class="grade-letter" id="rep-yr-grade">A</div>
+          <div class="text-sm mt-sm" id="rep-yr-grade-text">
+            Excellent savings discipline!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

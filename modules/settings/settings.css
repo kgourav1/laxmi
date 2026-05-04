@@ -1,0 +1,196 @@
+/* Layout */
+.grid-1-3 {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Sidebar Nav */
+.settings-nav-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: sticky;
+  top: calc(var(--topbar-height) + 2rem);
+}
+.set-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: "Outfit";
+  font-weight: 500;
+  font-size: 1rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+.set-nav-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-white);
+}
+.set-nav-btn.active {
+  background: var(--accent-cyan-glow);
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+/* Sections */
+.set-section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.set-section.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Appearance Swatches & Buttons */
+.flex {
+  display: flex;
+}
+.color-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+.color-swatch.active {
+  border-color: var(--text-white);
+  box-shadow: 0 0 10px currentColor;
+}
+
+.theme-btn {
+  flex: 1;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  background: var(--bg-navy);
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  transition: 0.2s;
+}
+.theme-btn.active {
+  background: var(--accent-cyan-glow);
+  color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+}
+
+/* Helpers */
+.rounded {
+  border-radius: var(--radius-md);
+}
+.p-sm {
+  padding: 0.75rem;
+}
+.mb-0 {
+  margin-bottom: 0;
+}
+.h-full {
+  height: 100%;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-start {
+  justify-content: flex-start;
+}
+.w-full {
+  width: 100%;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.hover-cyan:hover {
+  border-color: var(--accent-cyan);
+  background: var(--bg-surface-hover);
+}
+.hover-gold:hover {
+  border-color: var(--highlight-gold);
+  background: var(--bg-surface-hover);
+}
+
+/* Category List */
+.cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--bg-navy);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+.cat-item .drag-handle {
+  cursor: grab;
+  color: var(--text-muted);
+  padding-right: 1rem;
+}
+
+/* Light Theme Overrides (Dynamically applied to body via JS) */
+body.theme-light {
+  --bg-navy: #f3f4f6;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #e5e7eb;
+  --text-white: #111827;
+  --text-muted: #6b7280;
+  --border-color: #d1d5db;
+}
+
+/* Compact Mode Overrides */
+body.compact-mode .wos-card {
+  padding: 1rem;
+}
+body.compact-mode .topbar {
+  height: 50px;
+}
+body.compact-mode .sidebar-header {
+  height: 50px;
+}
+body.compact-mode .form-group {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .grid-1-3 {
+    grid-template-columns: 1fr;
+  }
+  .settings-nav-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    position: relative;
+    top: 0;
+    padding-bottom: 0.5rem;
+  }
+  .set-nav-btn {
+    white-space: nowrap;
+  }
+}
